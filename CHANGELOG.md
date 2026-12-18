@@ -13,6 +13,25 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   somewhere else. Brought in from the Smart Node vendored copy.
 
 ### Fixed
+- **doci refused to start after its first restart.** The entrypoint applies
+  every migration on each start, and `001` recreated `get_document_hierarchy`
+  with the return type that `003` had since changed, which PostgreSQL refuses:
+  "FATAL: migration 001_initial_schema.sql failed; refusing to start Apache".
+  Any existing install stopped at its next restart, reboot or upgrade. `001` now
+  drops the function first. CI applies the migrations twice with
+  `ON_ERROR_STOP`, so a migration that cannot run again fails the build.
+- **The README's quick start did not start.** `docker-compose.dev.yml` also
+  mounted the migrations into PostgreSQL's init folder, so they ran twice on
+  the first start and hit the error above. The entrypoint is now their only
+  runner.
+- `tests/api-test.sh` finds the dev container on `localhost:8080`, and the
+  README gives the dev API key (`make api-test`). Against the dev compose,
+  which signs every request in as `dev`, the missing-key check is skipped and
+  says so; it runs against a real install (`DOCI_URL`).
+- API: errors in `thread`, `thread-reply`, `ai-response` and `register`
+  answered 500 with no body. They call `json_exception()` but never loaded
+  `lib/response.php`, so the error handler itself failed. A thread created
+  without `documentGuid` or `comment` now answers 400 with the reason.
 - API: an HTTP status set by a handler survives the outer exception catch.
   Every endpoint wrapped its body in `catch (Exception)` and answered a flat
   400, so a handler that had already called `http_response_code(404)` and then

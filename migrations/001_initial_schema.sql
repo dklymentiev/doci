@@ -46,6 +46,11 @@ CREATE INDEX IF NOT EXISTS idx_broken_links_source ON broken_links (source_path)
 CREATE INDEX IF NOT EXISTS idx_broken_links_found ON broken_links (found_at);
 
 -- Recursive hierarchy function (walks parent chain)
+-- Every migration runs again on each container start. 003 changes this
+-- function's return type, and CREATE OR REPLACE cannot do that, so drop it
+-- first; 003 then recreates the current version.
+DROP FUNCTION IF EXISTS get_document_hierarchy(UUID);
+
 CREATE OR REPLACE FUNCTION get_document_hierarchy(doc_guid UUID)
 RETURNS TABLE(guid UUID, path TEXT, doc_type TEXT, title TEXT, depth INTEGER)
 LANGUAGE plpgsql

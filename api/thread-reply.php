@@ -9,6 +9,7 @@
  */
 
 require_once __DIR__ . '/../src/config.php';
+require_once __DIR__ . '/../lib/response.php';  // json_exception() in the catch below
 require_once __DIR__ . '/../src/documents.php';
 require_once __DIR__ . '/../src/ai.php';
 

@@ -3,7 +3,7 @@
 # DOCI API Integration Tests
 #
 # Usage:
-#   ./tests/api-test.sh
+#   DOCI_API_KEY=dev-test-key-not-for-production ./tests/api-test.sh   (dev compose)
 #   DOCI_URL=https://doci.example.com DOCI_API_KEY=xxx ./tests/api-test.sh
 #
 
@@ -12,7 +12,8 @@ set -euo pipefail
 # Configuration
 # Default: direct container access (bypasses Traefik auth)
 CONTAINER_IP=$(docker inspect doci --format '{{(index .NetworkSettings.Networks (index (keys .NetworkSettings.Networks) 0)).IPAddress}}' 2>/dev/null || echo "")
-BASE_URL="${DOCI_URL:-http://${CONTAINER_IP:-localhost}}"
+BASE_URL="${DOCI_URL:-${CONTAINER_IP:+http://$CONTAINER_IP}}"
+BASE_URL="${BASE_URL:-http://localhost:8080}"   # the dev compose port
 API_KEY="${DOCI_API_KEY:?DOCI_API_KEY env var required}"
 
 # Colors
@@ -164,6 +165,14 @@ test_health() {
 
 test_auth() {
     echo -e "\n${CYAN}=== Authentication ===${NC}"
+
+    # The dev compose (the default target, no DOCI_URL) auto-authenticates every
+    # request as "dev" by design (DOCI_ENV=development + DOCI_DEV_AUTO_AUTH=true),
+    # so there is no rejection to test there. Point DOCI_URL at a real install.
+    if [ -z "${DOCI_URL:-}" ] && [ -z "$CONTAINER_IP" ]; then
+        echo -e "  ${YELLOW}[SKIP]${NC} Request without API key returns 401 (dev compose auto-authenticates; set DOCI_URL to test a real install)"
+        return
+    fi
 
     # No auth -> 401
     local resp

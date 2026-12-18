@@ -38,7 +38,7 @@ cd doci
 docker compose -f docker-compose.dev.yml up -d
 # UI: http://localhost:8080
 # DB: psql -h 127.0.0.1 -p 5433 -U doci_app -d doci
-./tests/api-test.sh
+make api-test        # or: DOCI_API_KEY=dev-test-key-not-for-production ./tests/api-test.sh
 ```
 
 The dev environment embeds PostgreSQL, applies migrations on first

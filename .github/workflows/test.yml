@@ -50,10 +50,14 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
 
-      - name: Apply migrations
+      # Twice, with ON_ERROR_STOP: the app applies every migration on each start,
+      # so a migration that fails on an existing schema breaks every restart.
+      - name: Apply migrations (first start, then a restart)
         run: |
-          for f in migrations/*.sql; do
-            PGPASSWORD=$DB_PASS psql -h $DB_HOST -U $DB_USER -d $DB_NAME -f "$f"
+          for pass in 1 2; do
+            for f in migrations/*.sql; do
+              PGPASSWORD=$DB_PASS psql -v ON_ERROR_STOP=1 -q -h $DB_HOST -U $DB_USER -d $DB_NAME -f "$f"
+            done
           done
 
       - name: Run PHPUnit tests

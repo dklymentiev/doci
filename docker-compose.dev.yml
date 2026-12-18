@@ -70,7 +70,8 @@ services:
       - POSTGRES_PASSWORD=doci_dev_pass
     volumes:
       - doci-pgdata:/var/lib/postgresql/data
-      - ./migrations:/docker-entrypoint-initdb.d:ro
+      # No ./migrations mount here: the app's entrypoint applies migrations on
+      # every start. Applying them from initdb as well ran them twice.
     ports:
       - "5433:5432"
     healthcheck:
