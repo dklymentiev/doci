@@ -13,7 +13,7 @@ require_once __DIR__ . '/../../lib/render.php';
  */
 class RecentFilesTest extends TestCase
 {
-    private const FILES = ['keep/a.md', 'noise/b.md', 'noise-not/c.md', 'top-monitor/reports/d.md'];
+    private const FILES = ['keep/a.md', 'noise/b.md', 'noise-not/c.md', 'stats/reports/d.md'];
 
     private string $dir;
 
@@ -32,7 +32,7 @@ class RecentFilesTest extends TestCase
         foreach (self::FILES as $f) {
             unlink("$this->dir/$f");
         }
-        foreach (['keep', 'noise', 'noise-not', 'top-monitor/reports', 'top-monitor', ''] as $d) {
+        foreach (['keep', 'noise', 'noise-not', 'stats/reports', 'stats', ''] as $d) {
             rmdir("$this->dir/$d");
         }
     }
@@ -48,12 +48,12 @@ class RecentFilesTest extends TestCase
     public function testNothingIsSkippedByDefault(): void
     {
         putenv('DOCI_RECENT_SKIP');
-        $this->assertSame(['keep/a', 'noise-not/c', 'noise/b', 'top-monitor/reports/d'], $this->paths());
+        $this->assertSame(['keep/a', 'noise-not/c', 'noise/b', 'stats/reports/d'], $this->paths());
     }
 
     public function testListedFoldersAreSkipped(): void
     {
-        putenv('DOCI_RECENT_SKIP=noise/, top-monitor/reports');
+        putenv('DOCI_RECENT_SKIP=noise/, stats/reports');
         $this->assertSame(['keep/a', 'noise-not/c'], $this->paths());
     }
 }

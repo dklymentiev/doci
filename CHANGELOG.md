@@ -16,9 +16,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 - No folder is skipped by default any more. Semantic search and the recent list
-  used to leave out a folder named `top-monitor`. If you have one and want the
-  old behavior, set `DOCI_MESH_SKIP_FOLDERS=top-monitor` and
-  `DOCI_RECENT_SKIP=top-monitor/reports,top-monitor/archive`.
+  used to leave out one built-in folder name. To leave folders out, set
+  `DOCI_MESH_SKIP_FOLDERS` and `DOCI_RECENT_SKIP`.
 - Docs: removed a dead link and references to projects that are not public.
 
 ### Fixed
