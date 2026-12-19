@@ -77,7 +77,14 @@ function addToInbox($pdo) {
     $frontmatter .= "---\n\n";
     $frontmatter .= $content;
 
-    file_put_contents($filepath, $frontmatter);
+    // Without the file only the title survives, so never answer success here.
+    $dir = dirname($filepath);
+    if ((!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir))
+        || file_put_contents($filepath, $frontmatter) === false) {
+        doci_log('api.inbox.write_failed', ['path' => $filename], 'ERROR');
+        json_error('Failed to save the inbox item', 500);
+        return;
+    }
 
     // Insert into DB
     $title = mb_substr($content, 0, 100);

@@ -349,7 +349,10 @@ test_inbox() {
 
     # --- ADD ---
     local resp
-    resp=$(api_post_form "/api/inbox.php?action=add" -d "content=Test inbox item from api-test.sh" -d "tags=test,api")
+    # Longer than the 100-character title, so the end marker can only come from the file.
+    local long_text
+    long_text="Test inbox item from api-test.sh $(printf 'x%.0s' {1..120}) END-OF-TEXT"
+    resp=$(api_post_form "/api/inbox.php?action=add" -d "content=$long_text" -d "tags=test,api")
     parse_response "$resp"
 
     assert_eq "POST inbox add returns 200" "200" "$HTTP_CODE"
@@ -377,7 +380,7 @@ test_inbox() {
         parse_response "$resp"
 
         assert_eq "GET inbox item returns 200" "200" "$HTTP_CODE"
-        assert_contains "Inbox item contains content" "Test inbox item" "$BODY"
+        assert_contains "Inbox item keeps the full text" "END-OF-TEXT" "$BODY"
     fi
 
     # --- Error: ADD without content ---

@@ -22,6 +22,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Docs: removed a dead link and references to projects that are not public.
 
 ### Fixed
+- **Inbox items lost their text on a clean install.** The `inbox` folder did not
+  exist, the file was not written, and the API still answered success, so only
+  the first 100 characters were kept, as the title. The folder is now created,
+  and a failed write answers 500.
 - **doci refused to start after its first restart.** The entrypoint applies
   every migration on each start, and `001` recreated `get_document_hierarchy`
   with the return type that `003` had since changed, which PostgreSQL refuses:
