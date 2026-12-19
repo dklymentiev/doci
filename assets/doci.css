@@ -684,7 +684,7 @@ span.thread-block.active { background-color: rgba(168, 85, 247, 0.55); }
 .folder-search-btn:hover { background: var(--accent-hover); }
 
 /* ==========================================================================
-   Search Preview Panel (slide-out, like HQ memory panel)
+   Search Preview Panel (slide-out)
    ========================================================================== */
 .search-preview-overlay {
     display: none;
