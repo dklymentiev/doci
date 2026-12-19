@@ -6,11 +6,20 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-18
+
 ### Added
 - `Dockerfile.mcp`, the image definition for the MCP sidecar. `mcp_server.py`
   and `requirements.txt` have always lived here; the Dockerfile that turns them
-  into an image did not, so the one thing needed to build the sidecar was kept
-  somewhere else. Brought in from the Smart Node vendored copy.
+  into an image did not.
+- `DOCI_RECENT_SKIP`: folders to leave out of the recent list in the sidebar.
+
+### Changed
+- No folder is skipped by default any more. Semantic search and the recent list
+  used to leave out a folder named `top-monitor`. If you have one and want the
+  old behavior, set `DOCI_MESH_SKIP_FOLDERS=top-monitor` and
+  `DOCI_RECENT_SKIP=top-monitor/reports,top-monitor/archive`.
+- Docs: removed a dead link and references to projects that are not public.
 
 ### Fixed
 - **doci refused to start after its first restart.** The entrypoint applies
@@ -45,11 +54,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 - `GET /api/list.php` -- list live documents, for a caller building a tree.
   Supports `?q=` (case-insensitive match on path or title) and `?recent=N`
-  (the N most recently updated, newest first). Office has called this
-  endpoint since its Documents section shipped and DOCI never carried the
-  file, so that page rendered "No documents yet" against a full store on
-  every node from the day it was added. The failure read as emptiness
-  rather than as an error, which is why it survived unnoticed.
+  (the N most recently updated, newest first).
 
 ## [0.3.1] - 2026-07-18
 
@@ -66,9 +71,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.2.0-rc] - 2026-05-24
 
-This release closes the eight critical blockers raised by the rein
-pre-release audit (see `executive_verdict` of task-20260524-175910)
-and bundles the canonical-documents feature, full doc canon, and CI
+This release closes the eight critical blockers raised by a
+pre-release audit and bundles the canonical-documents feature, full doc canon, and CI
 work that had accumulated on `main` since v0.1.0.
 
 ### Added

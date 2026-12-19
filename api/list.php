@@ -6,19 +6,10 @@
  * GET /api/list.php?q=text       - filter by path or title, case-insensitive
  * GET /api/list.php?recent=20    - the N most recently updated, newest first
  *
- * Why this file exists: Office has called GET /api/list.php since its Documents
- * section shipped (smart-node-office 335a715), and DOCI has never had the file.
- * The page rendered "No documents yet" against a full store, so the failure read
- * as emptiness rather than as an error and nobody chased it. Confirmed here on
- * 2026-08-30 against a store holding 8146 live documents.
+ * Every row carries at least `guid` and `path`. The other columns are what a
+ * tree view needs in order to render without a second call per row.
  *
- * The response shape is not invented here. Office already parses it:
- *     app.js:2230  _docsAll = Array.isArray(data.documents) ? data.documents : []
- *     app.js:2260  _docsAll.find((d) => d.guid && norm(d.path) === norm(path))
- * so every row must carry at least `guid` and `path`. The remaining columns are
- * what a tree view needs in order to render without a second call per row.
- *
- * Authentication: Traefik/Authum (Remote-User header) OR API key (X-API-Key).
+ * Authentication: reverse proxy (Remote-User header) OR API key (X-API-Key).
  */
 
 require_once __DIR__ . '/../src/config.php';
@@ -32,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     json_error_exit('Only GET is supported', 405);
 }
 
-// `recent` is a count, not a flag: Office sends the number of rows it wants to
+// `recent` is a count, not a flag: the client sends the number of rows it wants to
 // show. Clamped because the value arrives from the query string, and an
 // unbounded LIMIT here turns any stray request into a full-store read.
 $recent = isset($_GET['recent']) ? (int) $_GET['recent'] : 0;

@@ -47,8 +47,7 @@ http://localhost:8080 with seeded demo content, no manual steps.
 ## Phase 3 — Documentation canon completion  [DONE 2026-05-24]
 
 **Goal:** close Level 1 + Level 2 gaps against the Software Product
-Template v1.1. Match the canonical numbering so DOCI is consistent with
-Statio (current reference implementation).
+Template v1.1 and match its canonical numbering.
 
 **Deliverables**
 - [x] `docs/04-roadmap.md` (this file)
@@ -132,12 +131,12 @@ per instance.
 
 ## Gates that must pass for every phase touching HTTP, subprocess, or external APIs
 
-Per the Software Product Template v1.1 rule (added post-Flint R0-R10):
+Per the Software Product Template v1.1 rule:
 
 **Live Benchmark Gate** — real PHP-FPM / real Postgres / real git in
 the container / real reverse-proxy header / real MCP client over HTTP.
 Unit tests catch module-level bugs; only live runs catch integration
-bugs such as commit attribution under `www-data`, Authum header
+bugs such as commit attribution under `www-data`, `Remote-User` header
 canonicalization, or container-IP drift in `mcp_server.py::_detect_doci_url`.
 See `06-testing-strategy.md`.
 

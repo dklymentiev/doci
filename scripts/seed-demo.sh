@@ -74,8 +74,8 @@ if [ -n "$ROOT_GUID" ]; then
             "What if the same selection is highlighted by two people in two browsers at the same time? Do both get their own thread and their own snapshot?"
 
         post_thread "$ROOT_GUID" \
-            "A reverse proxy authenticates browser users (Traefik / Authum / any forward-auth). API key for service-to-service. DOCI owns no user database." \
-            "Is there a sample Caddy config for a single-user Tailscale setup? The Traefik example assumes Authum and TLS termination."
+            "A reverse proxy authenticates browser users (Traefik with Authelia or any other forward-auth). API key for service-to-service. DOCI owns no user database." \
+            "Is there a sample Caddy config for a single-user Tailscale setup? The Traefik example assumes Authelia and TLS termination."
 
         echo "[seed-demo] root index: 3 threads + 3 versions seeded"
     else

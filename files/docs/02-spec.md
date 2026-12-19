@@ -137,6 +137,5 @@ are exempt (they already prove a secret).
 
 - User management (delegated to the proxy).
 - Permissions per document (`access` is reserved; not wired).
-- Workflows / approvals / assignees (see sibling
-  [planner](https://github.com/dklymentiev/planner)).
+- Workflows / approvals / assignees (a task tracker's job).
 - Real-time presence / multiplayer cursors.

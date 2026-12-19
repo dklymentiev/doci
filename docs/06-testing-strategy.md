@@ -101,8 +101,8 @@ change to `api/*.php` or `documents.php`.
 ## Live Benchmark Gate (MANDATORY)
 
 **Why it exists.** The Software Product Template v1.1 added this gate
-after the Flint R0-R10 crisis: 1293 green unit tests missed three
-integration bugs that only surfaced on the first live benchmark run.
+after a project with 1293 green unit tests shipped three integration
+bugs that only surfaced on the first live benchmark run.
 DOCI ships PHP behind Apache, talks to Postgres, writes to a git
 working tree, and exposes an MCP server that auto-detects container
 IPs — exactly the class of integration code where mocks lie.

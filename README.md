@@ -12,9 +12,7 @@ That's the whole pitch.
 [![PHP 8.2+](https://img.shields.io/badge/php-8.2%2B-blue.svg)](https://www.php.net/)
 [![PostgreSQL 14+](https://img.shields.io/badge/postgres-14%2B-blue.svg)](https://www.postgresql.org/)
 
-**Status:** v0.2.0-rc — canonical-documents feature + full doc canon +
-the security hardening pass from the rein pre-release audit. See
-[CHANGELOG.md](CHANGELOG.md).
+**Status:** beta, v0.3.3. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Pick DOCI if you
 
@@ -79,8 +77,8 @@ For production with external Postgres + Traefik, see
 - **Optional Mesh integration.** When [`mesh-memory`](https://github.com/dklymentiev/mesh-memory)
   is reachable at `MESH_API_URL`, documents are upserted into it for
   semantic search.
-- **Auth at the edge.** Reverse-proxy `Remote-User` header (Traefik /
-  Authum / any forward-auth) or per-call `X-API-Key`. DOCI owns no
+- **Auth at the edge.** Reverse-proxy `Remote-User` header (Traefik with
+  Authelia or any other forward-auth) or per-call `X-API-Key`. DOCI owns no
   user store of its own.
 - **Canonical documents.** Many-to-many "first reach for these"
   registry scoped by domain (`marketing`, `support`, `incidents`, …).
@@ -196,9 +194,7 @@ SELECT guid, doc_type, path, title FROM documents WHERE deleted_at IS NULL;
 
 Following the
 [Software Product Template](https://klymentiev.com/templates/software-product/)
-v1.1 canon. Statio is the current reference implementation; DOCI is the
-second project to cover the full canon and the first to ship
-`09-doc-pipeline.md`.
+v1.1 canon.
 
 ### Level 0 — open-source baseline
 

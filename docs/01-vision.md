@@ -33,8 +33,7 @@ calls.
 
 ## What DOCI is NOT
 
-- Not a **task tracker**. See sibling project
-  [planner](https://github.com/dklymentiev/planner) for that.
+- Not a **task tracker**. Keep tasks in the tool you already use.
 - Not a **wiki**. There is no in-app templating, no permission matrix per
   page, no team workspaces. One repo per instance.
 - Not a **vector database**. Optional integration with
@@ -59,8 +58,8 @@ calls.
 - **Stable identity.** GUID stays put across renames; links don't rot.
 - **One API surface.** UI, CLI, REST, and MCP are the same operations.
   Whatever an agent can do, a human can do, and vice versa.
-- **Composable with siblings.** Plays well with mesh-memory (semantic
-  search) and planner (task layer); independent of either.
+- **Composable.** Plays well with mesh-memory (semantic search) and does
+  not depend on it.
 
 ## Non-goals
 

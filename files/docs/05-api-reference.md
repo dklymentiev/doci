@@ -15,7 +15,7 @@ Every request must pass one of two checks:
 
 | Scheme | How it travels | Where the secret lives | Use when |
 |--------|----------------|------------------------|----------|
-| **Reverse proxy** (`Remote-User: <id>`) | Header set by Traefik / Authum / forward-auth middleware | Outside DOCI — in the proxy's user store | Browser sessions for humans |
+| **Reverse proxy** (`Remote-User: <id>`) | Header set by Traefik / Authelia / other forward-auth middleware | Outside DOCI — in the proxy's user store | Browser sessions for humans |
 | **API key** (`X-API-Key: <secret>`) | Header | `DOCI_API_KEY_HASH` env var, SHA-256 of the secret, compared in constant time | Service-to-service: CLI, MCP, cron, agents |
 
 CSRF token (`X-CSRF-Token` header or `csrf_token` body field) is required

@@ -400,7 +400,7 @@ function render_page(string $title, string $content, string $path, bool $showRec
         <?= $recentSidebar ?>
     </div><!-- .layout -->
 
-    <!-- Search preview panel (slide-out, like HQ memory panel) -->
+    <!-- Search preview panel (slide-out) -->
     <div id="search-preview-overlay" class="search-preview-overlay"></div>
     <div id="search-preview-panel" class="search-preview-panel">
         <div class="search-preview-header">
@@ -847,11 +847,11 @@ function get_recent_files(string $basePath, int $limit = 20): array {
         }
         if ($hidden) continue;
 
-        // Skip auto-generated report directories that flood recent list
-        $skipPrefixes = ['top-monitor/reports/', 'top-monitor/archive/'];
+        // Skip folders of generated reports that would flood the recent list:
+        // env DOCI_RECENT_SKIP="reports/daily,archive". Empty by default.
         $skip = false;
-        foreach ($skipPrefixes as $prefix) {
-            if (strncmp($relativePath, $prefix, strlen($prefix)) === 0) {
+        foreach (array_filter(array_map('trim', explode(',', getenv('DOCI_RECENT_SKIP') ?: ''))) as $folder) {
+            if (str_starts_with($relativePath, rtrim($folder, '/') . '/')) {
                 $skip = true;
                 break;
             }

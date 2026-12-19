@@ -2,7 +2,7 @@
 /**
  * DOCI - Documented Agent Control System
  *
- * Authentication handled by Traefik ForwardAuth middleware (Authum).
+ * Authentication handled by a forward-auth middleware (Traefik + Authelia or similar).
  * User info passed via Remote-User header.
  */
 
@@ -184,7 +184,7 @@ if (strtolower((string) getenv('DOCI_DEV_AUTO_AUTH')) === 'true') {
 // Regenerate session ID on authentication change (prevent session fixation)
 $previousUser = $_SESSION['myusername'] ?? null;
 $_SESSION['myusername'] = $remoteUser ?? 'unknown';
-$_SESSION['userid'] = 1;  // Single-user mode (Authum doesn't provide user ID)
+$_SESSION['userid'] = 1;  // Single-user mode (the proxy passes a name, not an ID)
 
 if ($previousUser !== $_SESSION['myusername'] && $_SESSION['myusername'] !== 'unknown') {
     $savedCsrf = $_SESSION['csrf_token'] ?? null;
@@ -219,7 +219,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && defined('DOCI_LOG_LEVEL')) 
         'has_session_token' => !empty($_SESSION['csrf_token']),
     ], 'DEBUG');
 }
-// Note: Authorization is handled by Authum - all authenticated users have full access
+// Note: Authorization is left to the proxy - all authenticated users have full access
 // For multi-user RBAC, implement user roles in database
 
 // ========================================================================
@@ -387,7 +387,7 @@ function get_current_user_id(): ?int {
 
 /**
  * Check if user is currently authenticated
- * (Always true if request reached here - Traefik/Authum handles auth)
+ * (Always true if request reached here - the reverse proxy handles auth)
  */
 function is_authenticated(): bool {
     return !empty($_SESSION['myusername']) && $_SESSION['myusername'] !== 'unknown';
@@ -479,7 +479,7 @@ function require_csrf_token(): void {
         return;
     }
 
-    // Authum-authenticated users (Remote-User header from trusted proxy) skip CSRF
+    // Proxy-authenticated users (Remote-User header from trusted proxy) skip CSRF
     // The reverse proxy (Traefik) only sets this header for authenticated users
     if (!empty($_SERVER['HTTP_REMOTE_USER'])) {
         return;
@@ -557,7 +557,7 @@ function doci_verify_api_key(string $candidateKey, string $storedHash): bool {
 
 /**
  * Validate API request authentication
- * Supports: Remote-User header (from Traefik/Authum) OR API key
+ * Supports: Remote-User header (from the reverse proxy) OR API key
  *
  * @return array ['authenticated' => bool, 'user' => string|null, 'method' => string]
  */

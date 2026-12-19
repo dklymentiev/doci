@@ -11,7 +11,7 @@
  * All document operations should go through this API.
  * Changes are committed to git automatically.
  *
- * Authentication: Traefik/Authum (Remote-User header) OR API key (X-API-Key header)
+ * Authentication: reverse proxy (Remote-User header) OR API key (X-API-Key header)
  */
 
 require_once __DIR__ . '/../src/config.php';

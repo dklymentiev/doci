@@ -59,7 +59,7 @@ Pre-flight, once per host:
   password set.
 - [ ] Traefik (or another reverse proxy) on the same `web`
   network, configured to issue TLS for `DOCI_DOMAIN`.
-- [ ] A forward-auth middleware (e.g. Authum) that sets
+- [ ] A forward-auth middleware (e.g. Authelia) that sets
   `Remote-User` for authenticated browser requests. API-key callers
   bypass this.
 - [ ] `.env` file at the project root with at minimum:

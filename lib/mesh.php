@@ -27,6 +27,12 @@ function getDOCIMeshGuid(string $relativePath): string {
     return 'doc_' . substr(md5($relativePath), 0, 8);
 }
 
+// Top-level DOCI folders excluded from Mesh indexing: env
+// DOCI_MESH_SKIP_FOLDERS="folder1,folder2". Empty by default.
+function getMeshSkipFolders(): array {
+    return array_filter(array_map('trim', explode(',', getenv('DOCI_MESH_SKIP_FOLDERS') ?: '')));
+}
+
 /**
  * Sync a DOCI document to Mesh for indexing.
  *
@@ -38,16 +44,6 @@ function getDOCIMeshGuid(string $relativePath): string {
  * @param int|null $fileTime     File modification time (Unix timestamp). Used as created_at/updated_at.
  * @return bool True on success
  */
-// Top-level DOCI folders excluded from Mesh indexing.
-// Override via env DOCI_MESH_SKIP_FOLDERS="folder1,folder2".
-const DOCI_MESH_SKIP_FOLDERS_DEFAULT = 'top-monitor';
-
-function getMeshSkipFolders(): array {
-    $env = getenv('DOCI_MESH_SKIP_FOLDERS');
-    $raw = ($env !== false && $env !== '') ? $env : DOCI_MESH_SKIP_FOLDERS_DEFAULT;
-    return array_filter(array_map('trim', explode(',', $raw)));
-}
-
 function syncDocumentToMesh(string $relativePath, string $content, ?int $fileTime = null): bool {
     $guid = getDOCIMeshGuid($relativePath);
 

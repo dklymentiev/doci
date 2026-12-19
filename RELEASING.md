@@ -99,7 +99,8 @@ git push origin main --tags
 - [ ] Record Live Benchmark evidence in
   `docs/live-benchmark-vX.Y.Z.md` (DB row excerpts, screenshots, git
   log lines). This becomes part of the release artifact.
-- [ ] Write a worklog in mesh referencing the release commit + tag.
+- [ ] Create the GitHub release from the tag, with this version's
+  `CHANGELOG.md` section as its text.
 - [ ] If deploying to production, run from the project directory so
   Traefik labels resolve (example path; substitute your own):
   ```bash

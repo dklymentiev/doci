@@ -46,6 +46,9 @@ services:
       - APP_URL=${APP_URL:-https://doci.example.com}
       - AUTH_URL=${AUTH_URL:-https://auth.example.com}
       - EXTERNAL_SCRIPTS_URL=${EXTERNAL_SCRIPTS_URL:-}
+      # Folders left out of semantic search / of the recent list
+      - DOCI_MESH_SKIP_FOLDERS=${DOCI_MESH_SKIP_FOLDERS:-}
+      - DOCI_RECENT_SKIP=${DOCI_RECENT_SKIP:-}
       # Timezone
       - TZ=${TZ:-UTC}
     volumes:

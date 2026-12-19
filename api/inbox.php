@@ -3,7 +3,7 @@
  * Inbox API - Quick capture for DOCI
  *
  * Requires authentication via:
- * - Traefik/Authum (Remote-User header)
+ * - reverse proxy (Remote-User header)
  * - API Key (X-API-Key header)
  */
 
